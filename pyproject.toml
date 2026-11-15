@@ -9,7 +9,7 @@ description = "Resumable, inspectable dynamic workflow orchestration for Hermes 
 readme = "README.md"
 requires-python = ">=3.11"
 license = { file = "LICENSE" }
-authors = [{ name = "Donovan Yohan" }]
+authors = [{ name = "Nguyễn Thanh An", email = "thanhan92f1@gmail.com" }]
 keywords = ["hermes", "workflows", "orchestration", "agents", "sandbox"]
 classifiers = [
     "Development Status :: 3 - Alpha",
@@ -27,9 +27,9 @@ classifiers = [
 dependencies = []
 
 [project.urls]
-Homepage = "https://github.com/hitechcloud-vietnam/hermes-plugin-dynamic-workflows"
-Source = "https://github.com/hitechcloud-vietnam/hermes-plugin-dynamic-workflows"
-Design = "https://github.com/hitechcloud-vietnam/hermes-plugin-dynamic-workflows/blob/main/DESIGN.md"
+Homepage = "https://github.com/hitechcloudvn/hermes-plugin-dynamic-workflows"
+Source = "https://github.com/hitechcloudvn/hermes-plugin-dynamic-workflows"
+Design = "https://github.com/hitechcloudvn/hermes-plugin-dynamic-workflows/blob/main/DESIGN.md"
 
 [project.optional-dependencies]
 # Tests are written with stdlib unittest and require no third-party packages.

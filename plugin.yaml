@@ -8,7 +8,14 @@ description: >-
   schema-validated structured output, parent-owned journaled run persistence,
   optional session-scoped run stores, native workflow metadata on dispatched
   agents for TUI/Desktop phase grouping, and a default-deny sandbox policy.
-author: Hermes
+  / Điều phối có sandbox, do script dẫn dắt trên các agent Hermes. Cung cấp một
+  công cụ workflow hướng mô hình gồm workflow_validate, workflow_run,
+  workflow_status, các thao tác catalog/run_template đã lưu, và các nguyên thủy
+  debug/ vận hành với tổ hợp agent/kanban_agent/if/parallel/pipeline/phase,
+  đầu ra có lược đồ xác thực, lưu trữ run có nhật ký do tiến trình cha sở hữu,
+  kho run theo phiên (tùy chọn), siêu dữ liệu workflow gốc trên agent được điều
+  phối để nhóm pha trên TUI/Desktop, và chính sách sandbox mặc định từ chối.
+author: "Nguyễn Thanh An <thanhan92f1@gmail.com> (HiTechCloud.VN)"
 license: MIT
 provides_tools:
   - workflow

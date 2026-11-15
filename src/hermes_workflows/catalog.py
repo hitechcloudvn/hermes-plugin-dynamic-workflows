@@ -1,5 +1,7 @@
 """File-backed workflow template catalog.
 
+(Tiếng Việt) Catalog template workflow trên file.
+
 Catalog loading is intentionally boring: template names are single safe path
 segments, roots are explicit directories, and template files are JSON workflow
 objects named ``<template>.workflow.json``. The catalog never executes anything;

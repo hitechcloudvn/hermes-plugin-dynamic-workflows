@@ -1,5 +1,7 @@
 """In-memory run registry and the pluggable :class:`RunStore` protocol.
 
+(Tiếng Việt) Registry run trong memory và protocol :class:`RunStore` cắm được.
+
 The registry holds the authoritative state of every run as a :class:`RunRecord`
 (a mutable counterpart to the immutable :class:`~hermes_workflows.models.RunStatus`
 snapshot returned to callers). ``primitives`` accept a ``registry=`` injection

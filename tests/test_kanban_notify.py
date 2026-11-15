@@ -70,6 +70,8 @@ def test_thread_notifier_does_not_lose_a_notify_that_races_before_wait():
 
 
 def test_fifo_notifier_wakes_across_independent_instances():
+    if not hasattr(os, "mkfifo"):  # POSIX only.
+        return
     with TemporaryDirectory() as tmp:
         producer = FifoEventNotifier(Path(tmp) / "_kanban")
         consumer = FifoEventNotifier(Path(tmp) / "_kanban")
@@ -90,6 +92,8 @@ def test_fifo_subscription_does_not_spin_after_a_notify_and_leave():
     # Regression (review): the held write end keeps the read end from EOFing, which
     # select reports as readable forever. After a producer notify-and-leave, the
     # next wait must BLOCK (time out), not return True instantly in a busy-spin.
+    if not hasattr(os, "mkfifo"):  # POSIX only.
+        return
     with TemporaryDirectory() as tmp:
         producer = FifoEventNotifier(Path(tmp) / "_kanban")
         consumer = FifoEventNotifier(Path(tmp) / "_kanban")
@@ -107,6 +111,8 @@ def test_fifo_subscription_does_not_spin_after_a_notify_and_leave():
 def test_fifo_subscription_close_is_idempotent_and_marks_fds_closed():
     # Regression (Gemini): close() must poison fd fields before a second close
     # (explicit, destructor, or cleanup) can accidentally close a reused fd number.
+    if not hasattr(os, "mkfifo"):  # POSIX only.
+        return
     with TemporaryDirectory() as tmp:
         consumer = FifoEventNotifier(Path(tmp) / "_kanban")
         sub = consumer.subscribe("kbc_x")
@@ -117,6 +123,8 @@ def test_fifo_subscription_close_is_idempotent_and_marks_fds_closed():
 
 
 def test_fifo_notify_with_no_subscriber_is_harmless():
+    if not hasattr(os, "mkfifo"):  # POSIX only.
+        return
     with TemporaryDirectory() as tmp:
         n = FifoEventNotifier(Path(tmp) / "_kanban")
         n.notify("kbc_x")  # no reader attached: must not raise (consumer reads the log).

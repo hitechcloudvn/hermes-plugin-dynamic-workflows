@@ -1,5 +1,7 @@
 """Exception hierarchy for the ``hermes_workflows`` plugin.
 
+(Tiếng Việt) Phân cấp exception cho plugin ``hermes_workflows``.
+
 All exceptions derive from :class:`WorkflowError`. Diagnostics carried by
 :class:`WorkflowValidationError` use the stable string codes defined alongside
 them so downstream generators and tests can assert on codes, not messages.

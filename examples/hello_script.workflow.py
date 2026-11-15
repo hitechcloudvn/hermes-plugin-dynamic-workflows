@@ -1,4 +1,5 @@
 # Example Python workflow *script* for the subprocess VM (issue #2).
+# (Tiếng Việt) Ví dụ Python workflow *script* cho VM subprocess (issue #2).
 #
 # Unlike the declarative `*.workflow.json` files, this is a deterministic
 # orchestration *script*. It never runs inside the parent Hermes process: the

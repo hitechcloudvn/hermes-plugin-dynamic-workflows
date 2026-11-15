@@ -1,5 +1,7 @@
 """Versioned file-backed catalog for saved Python workflow-script harnesses.
 
+(Tiếng Việt) Catalog trên file có phiên bản cho các harness script workflow Python đã lưu.
+
 A script harness is a model-authored Python workflow script accepted by the
 subprocess VM launch gate. The catalog is deliberately boring and file-backed:
 script names are single safe path segments, every save creates or replaces an

@@ -1,5 +1,7 @@
 """Backend-neutral operator controls, status, and wait inspection (issue #9).
 
+(Tiếng Việt) Điều khiển vận hành viên, status và kiểm tra wait trung lập với backend (issue #9).
+
 A long-running workflow — a JSON-runtime run, a subprocess script run, or a
 feedback-controller loop — eventually needs an *operator* surface that is not the
 authoring surface: pause it, resume it, stop it without shredding the audit

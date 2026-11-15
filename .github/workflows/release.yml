@@ -1,0 +1,61 @@
+name: Release
+
+# Song ngữ: Phát hành bản phát hành GitHub khi đẩy tag v* (xây dựng trong CI,
+# không xây cục bộ) /
+# Publish a GitHub Release when a v* tag is pushed (built by CI, not locally).
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Phát hành / Release
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Cài Python / Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Kiểm tra phiên bản tag / Check tag matches pyproject version
+        run: |
+          python - <<'PY'
+          import os, re, sys
+          tag = os.environ["GITHUB_REF_NAME"].lstrip("v")
+          text = open("pyproject.toml", encoding="utf-8").read()
+          match = re.search(r'^version\s*=\s*"([^"]+)"', text, re.M)
+          if not match:
+              sys.exit("::error::pyproject.toml: version not found")
+          version = match.group(1)
+          print(f"tag={tag} pyproject version={version}")
+          if tag != version:
+              sys.exit(f"::error::Tag v{tag} != pyproject version {version}")
+          PY
+
+      - name: Cài pytest và công cụ đóng gói / Install pytest and packaging tools
+        run: python -m pip install --quiet pytest build twine
+
+      - name: Kiểm thử / Test
+        env:
+          PYTHONPATH: src
+        run: python -m pytest -q
+
+      - name: Đóng gói / Build distribution
+        run: python -m build
+
+      - name: Kiểm tra gói / Check distribution
+        run: python -m twine check --strict dist/*
+
+      - name: Tạo GitHub Release / Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          name: hermes-plugin-dynamic-workflows ${{ github.ref_name }}
+          generate_release_notes: true
+          files: dist/*

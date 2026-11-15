@@ -1,5 +1,7 @@
 """Deterministic, network-free workflow executor (SKELETON).
 
+(Tiếng Việt) Trình thực thi workflow tất định, không mạng (SKELETON).
+
 The runtime interprets an already-validated workflow definition. It is a tiny
 tree-walking interpreter over workflow step kinds — it never ``eval``s strings,
 never imports user-named modules, and routes every external effect through the

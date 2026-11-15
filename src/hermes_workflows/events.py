@@ -1,5 +1,7 @@
 """Backend-neutral workflow event broker for external wakeups (issue #7).
 
+(Tiếng Việt) Event broker workflow trung lập với backend cho các wakeup bên ngoài (issue #7).
+
 Kanban awaits already have a durable task-event log. This module adds the
 parallel seam for non-card events (GitHub/webhook/check/review/deploy style
 signals): producers append stable events, consumers wait on predicates, and the

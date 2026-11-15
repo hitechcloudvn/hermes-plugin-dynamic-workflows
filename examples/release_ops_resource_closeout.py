@@ -1,5 +1,7 @@
 """Release-ops resource closeout example for Dynamic Workflows.
 
+(Tiếng Việt) Ví dụ closeout tài nguyên release-ops cho Dynamic Workflows.
+
 This example intentionally does not import ATH or Relay. Dynamic Workflows owns the
 backend-neutral lifecycle model and dispatch registry; ATH and Relay own their
 concrete adapter packages:
@@ -37,7 +39,7 @@ def release_lane_actuator(context: dict[str, Any]) -> dict[str, Any]:
     _ = context
     return {
         "summary": "registered release lane resources for PR closeout",
-        "artifacts": ["github-pr:hitechcloud-vietnam/example#1020"],
+        "artifacts": ["github-pr:hitechcloudvn/example#1020"],
         "resources": [
             {
                 "id": "ath-listener-pr-1020",
@@ -159,7 +161,7 @@ def run_example() -> tuple[Any, list[tuple[str, str]]]:
         actuator=release_lane_actuator,
         finalizer=build_demo_finalizers(finalizer_calls),
         run_id="release.ops.example.1",
-        inputs={"repo": "hitechcloud-vietnam/example", "pr": 1020},
+        inputs={"repo": "hitechcloudvn/example", "pr": 1020},
     )
     return status, finalizer_calls
 

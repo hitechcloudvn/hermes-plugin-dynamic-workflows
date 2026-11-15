@@ -1,5 +1,7 @@
 """Real Hermes Kanban backend adapter for ``kanban_agent`` (issue #5).
 
+(Tiếng Việt) Adapter backend Kanban Hermes thật cho ``kanban_agent`` (issue #5).
+
 The shipped pieces of issue #5 — the idempotent durable awaitable
 (:mod:`hermes_workflows.kanban`), the durable card-state/event log
 (:mod:`hermes_workflows.script_store`), and the cross-process notifier +

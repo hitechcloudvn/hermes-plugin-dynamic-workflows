@@ -1,5 +1,7 @@
 """Definition parsing, canonicalization, hashing, and structural validation.
 
+(Tiếng Việt) Parse định nghĩa, chuẩn hóa, băm và xác thực cấu trúc.
+
 This module owns everything about the *shape* of a workflow definition (the
 ``workflow_def_format`` in the contract) that does not require sandbox-policy
 judgement. Policy lint lives in :mod:`hermes_workflows.sandbox`; the two are

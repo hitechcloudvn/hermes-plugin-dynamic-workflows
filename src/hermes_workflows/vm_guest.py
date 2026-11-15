@@ -1,5 +1,7 @@
 """In-subprocess guest harness for the workflow VM (issue #2).
 
+(Tiếng Việt) Harness guest trong subprocess cho VM workflow (issue #2).
+
 This module is the entrypoint of the *sandboxed subprocess*. The parent launches
 it with ``python -m hermes_workflows.vm_guest`` under a scrubbed environment with
 no Hermes credentials. It:

@@ -1,5 +1,7 @@
 """Static validation contract for *Python workflow scripts* (issues #2 / #4).
 
+(Tiếng Việt) Hợp đồng xác thực tĩnh cho *Python workflow script* (issue #2 / #4).
+
 A workflow script is a small, deterministic orchestration brain. Unlike the
 declarative JSON definitions handled by :mod:`hermes_workflows.schema`, a script
 is real Python — so it is *never* executed inside the parent Hermes process and

@@ -10,7 +10,7 @@ _PACKAGED_SCRIPT = Path("src/hermes_workflows/examples/scripts/generic_issue_lif
 
 def _args(**overrides):
     base = {
-        "repo": "hitechcloud-vietnam/hermes-plugin-dynamic-workflows",
+        "repo": "hitechcloudvn/hermes-plugin-dynamic-workflows",
         "issue_number": 8,
         "base_branch": "main",
         "workspace": "/repo",
@@ -42,7 +42,7 @@ def test_generic_issue_lifecycle_script_runs_in_stub_mode_with_profile_bindings(
     result = run_workflow_script(source, args=_args())
 
     assert result.ok, result.error
-    assert result.value["repo"] == "hitechcloud-vietnam/hermes-plugin-dynamic-workflows"
+    assert result.value["repo"] == "hitechcloudvn/hermes-plugin-dynamic-workflows"
     assert result.value["issue"] == 8
     assert result.value["profiles"]["planner"] == "plan-prof"
     assert result.value["profiles"]["qa"] == "qa-prof"

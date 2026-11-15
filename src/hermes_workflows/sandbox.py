@@ -1,5 +1,7 @@
 """Sandbox security model and static policy lint (SKELETON).
 
+(Tiếng Việt) Mô hình bảo mật sandbox và lint chính sách tĩnh (SKELETON).
+
 Security model (read this before extending the runtime)
 -------------------------------------------------------
 The ``hermes_workflows`` runtime is **not** a JavaScript engine and never will

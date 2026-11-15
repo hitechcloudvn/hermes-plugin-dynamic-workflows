@@ -1,5 +1,7 @@
 """hermes_workflows — sandboxed, deterministic workflow orchestration for Hermes.
 
+(Tiếng Việt) hermes_workflows — điều phối workflow có sandbox, tất định cho Hermes.
+
 A pure-stdlib (Python 3.11) Hermes agent plugin exposing a model-facing
 ``workflow`` facade plus debug primitives for declarative, script-led
 orchestration over Hermes agents and Kanban-backed awaitables:

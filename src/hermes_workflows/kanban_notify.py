@@ -1,5 +1,7 @@
 """Cross-process event notification for durable Kanban awaits (issue #5).
 
+(Tiếng Việt) Thông báo sự kiện xuyên tiến trình cho các await Kanban bền vững (issue #5).
+
 The durable event log (:mod:`hermes_workflows.script_store`) lets a parent *replay*
 events that already exist, but a parent **blocking** on a not-yet-produced event
 from another process needs a live wakeup — the log is not itself a cross-process

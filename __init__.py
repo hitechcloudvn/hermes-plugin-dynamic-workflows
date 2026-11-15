@@ -1,5 +1,7 @@
 """Hermes plugin registration for dynamic workflow primitives.
 
+(Tiếng Việt) Đăng ký plugin Hermes cho các nguyên thủy workflow động.
+
 This root module is the Hermes plugin entrypoint. It wraps the pure-stdlib
 ``hermes_workflows`` package with JSON-serializable tool handlers so a checkout
 can be installed or symlinked under ``~/.hermes/plugins/hermes-dynamic-workflows``.
@@ -634,7 +636,10 @@ def _handle_validate(params: dict[str, Any], **_: Any) -> str:
 
 
 def register(ctx: Any) -> None:
-    """Register dynamic workflow tools with Hermes."""
+    """Register dynamic workflow tools with Hermes.
+
+    (Tiếng Việt) Đăng ký các công cụ workflow động với Hermes.
+    """
     ctx.register_tool(
         name="workflow",
         toolset=TOOLSET,

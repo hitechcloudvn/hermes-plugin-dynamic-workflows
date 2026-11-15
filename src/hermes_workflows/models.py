@@ -1,5 +1,7 @@
 """Dataclass models for the ``hermes_workflows`` plugin.
 
+(Tiếng Việt) Các model dataclass cho plugin ``hermes_workflows``.
+
 This module defines the structured value objects exchanged across the public
 primitive boundary (``workflow_validate`` / ``workflow_run`` /
 ``workflow_status``). Every model is a plain ``@dataclass`` with type hints and

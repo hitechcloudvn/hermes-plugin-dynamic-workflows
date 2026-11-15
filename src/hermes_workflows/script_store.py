@@ -1,5 +1,7 @@
 """Durable run store and deterministic replay cache for workflow scripts (issue #3).
 
+(Tiếng Việt) Store run bền vững và cache replay tất định cho workflow script (issue #3).
+
 The subprocess VM (:mod:`hermes_workflows.vm`) runs a model-authored Python
 orchestration script out-of-process and produces a metadata-only ``calls``
 journal with **stable, ascending RPC call ids** (1, 2, 3, ...). Because the

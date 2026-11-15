@@ -1,5 +1,7 @@
 """Public primitives: ``workflow_validate`` / ``workflow_run`` / ``workflow_status``.
 
+(Tiếng Việt) Các nguyên thủy công khai: ``workflow_validate`` / ``workflow_run`` / ``workflow_status``.
+
 These three functions are the Hermes-facing surface of the plugin. They compose
 :mod:`schema`, :mod:`sandbox`, :mod:`runtime`, and :mod:`registry` and contain
 no execution logic of their own beyond orchestration. Everything is pure-stdlib
@@ -69,6 +71,8 @@ def workflow(
     capability_policy: Optional[CapabilityPolicy] = None,
 ) -> dict[str, Any]:
     """Model-facing workflow tool facade.
+
+    (Tiếng Việt) Facade công cụ ``workflow`` hướng model.
 
     ``workflow`` is the single product-shaped entry point: validate when asked
     for a dry run, run when supplied a definition, and query status when supplied
@@ -199,6 +203,8 @@ def workflow_validate(
 ) -> ValidationResult:
     """Statically check a workflow definition without executing anything.
 
+    (Tiếng Việt) Kiểm tra tĩnh một định nghĩa workflow mà không thực thi gì.
+
     Performs, in order: JSON parse (stdlib ``json``; YAML unsupported), top-level
     + step structural validation (:mod:`schema`), and sandbox-policy lint
     (:mod:`sandbox`). No run is created and no agent is called.
@@ -268,6 +274,8 @@ def workflow_run(
     session_id: Optional[str] = None,
 ) -> RunHandle:
     """Execute a workflow definition in the deterministic sandboxed runtime.
+
+    (Tiếng Việt) Thực thi một định nghĩa workflow trong runtime sandbox tất định.
 
     Validates (unless ``validate=False``), creates a run record in ``registry``,
     drives the runtime synchronously, and returns a :class:`RunHandle`. On a
@@ -341,7 +349,10 @@ def workflow_script_catalog(
     catalog: Optional[FileWorkflowScriptCatalog] = None,
     include_versions: bool = False,
 ) -> dict[str, Any]:
-    """List saved Python workflow-script harnesses from the script catalog."""
+    """List saved Python workflow-script harnesses from the script catalog.
+
+    (Tiếng Việt) Liệt kê các harness script workflow Python đã lưu từ script catalog.
+    """
     active_catalog = catalog if catalog is not None else FileWorkflowScriptCatalog()
     return {
         "operation": "script_catalog",
@@ -357,7 +368,10 @@ def workflow_save_script(
     version: Optional[int] = None,
     replace: bool = False,
 ) -> dict[str, Any]:
-    """Validate and save a versioned Python workflow-script harness."""
+    """Validate and save a versioned Python workflow-script harness.
+
+    (Tiếng Việt) Xác thực và lưu một harness script workflow Python có phiên bản.
+    """
     active_catalog = catalog if catalog is not None else FileWorkflowScriptCatalog()
     entry = active_catalog.save_script(script_name, source, version=version, replace=replace)
     return {"operation": "script_save", "script": entry}
@@ -370,7 +384,10 @@ def workflow_inspect_script(
     version: Optional[int] = None,
     include_source: bool = False,
 ) -> dict[str, Any]:
-    """Inspect one saved Python workflow-script harness version."""
+    """Inspect one saved Python workflow-script harness version.
+
+    (Tiếng Việt) Kiểm tra một phiên bản harness script workflow Python đã lưu.
+    """
     active_catalog = catalog if catalog is not None else FileWorkflowScriptCatalog()
     return {
         "operation": "script_inspect",
@@ -396,7 +413,10 @@ def workflow_run_script(
     capability_registry: Optional[CapabilityRegistry] = None,
     capability_policy: Optional[CapabilityPolicy] = None,
 ) -> ScriptRunResult:
-    """Load and run a saved Python workflow-script harness by catalog name."""
+    """Load and run a saved Python workflow-script harness by catalog name.
+
+    (Tiếng Việt) Tải và chạy một harness script workflow Python đã lưu theo tên catalog.
+    """
     active_catalog = catalog if catalog is not None else FileWorkflowScriptCatalog()
     source = active_catalog.load_script(script_name, version=version)
     return run_workflow_script(
@@ -418,6 +438,8 @@ def workflow_run_script(
 
 def workflow_validate_script(source: str) -> ScriptValidation:
     """Statically validate a *Python workflow script* against the launch gate.
+
+    (Tiếng Việt) Xác thực tĩnh một *Python workflow script* theo cổng khởi chạy.
 
     This is the side-effect-free, library/operator primitive behind the
     subprocess VM (:mod:`hermes_workflows.vm`). It never executes the script; it
@@ -444,6 +466,8 @@ def run_workflow_script(
     capability_policy: Optional[CapabilityPolicy] = None,
 ) -> ScriptRunResult:
     """Run a Python workflow script in the parent-owned subprocess VM.
+
+    (Tiếng Việt) Chạy một Python workflow script trong VM subprocess do tiến trình cha sở hữu.
 
     The script is statically gated (unless ``validate=False``), then executed in
     a sandboxed subprocess with a scrubbed environment and a narrow RPC surface;
@@ -492,6 +516,8 @@ def workflow_status(
     session_id: Optional[str] = None,
 ) -> RunStatus:
     """Query the state/progress of a run by id.
+
+    (Tiếng Việt) Truy vấn trạng thái/tiến độ của một run theo id.
 
     An unknown ``run_id`` yields ``status="unknown"`` with empty steps and does
     **not** raise. ``include_steps=False`` omits the per-step list for cheap

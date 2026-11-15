@@ -1,5 +1,7 @@
 """Feedback-controller loop runtime for agent workflows.
 
+(Tiếng Việt) Runtime vòng lặp feedback-controller cho workflow agent.
+
 This module is the first implementation slice for issue #31: it treats a long
 running agent workflow as a bounded feedback controller instead of "ask an agent
 until it says done".  It intentionally stays pure-stdlib and backend-neutral:

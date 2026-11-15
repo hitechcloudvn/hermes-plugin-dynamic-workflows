@@ -1,5 +1,7 @@
 """Parent-owned subprocess workflow VM and RPC capability broker (issue #2).
 
+(Tiếng Việt) VM workflow subprocess do tiến trình cha sở hữu và RPC capability broker (issue #2).
+
 The parent Hermes process never executes a generated workflow script. Instead it:
 
 * statically validates the script as a hard launch gate
@@ -1032,6 +1034,14 @@ def _scrubbed_env() -> dict[str, str]:
         # across runs — the deterministic/replay direction depends on it.
         "PYTHONHASHSEED": "0",
     }
+    if os.name == "nt":
+        # Windows-only: the interpreter (and stdlib winsock/asyncio imports) needs
+        # SystemRoot to locate system DLLs. Not a credential; everything else in the
+        # parent environment stays scrubbed.
+        # VN: Chỉ trên Windows: trình thông dịch cần SystemRoot để tìm DLL hệ thống.
+        system_root = os.environ.get("SystemRoot") or os.environ.get("windir") or r"C:\Windows"
+        env["SystemRoot"] = system_root
+        env["windir"] = system_root
     return env
 
 

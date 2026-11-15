@@ -1,5 +1,7 @@
 """Backend-neutral workflow resource/finalizer models.
 
+(Tiếng Việt) Các model tài nguyên/finalizer workflow trung lập với backend.
+
 This module is the first issue #52 slice. Dynamic Workflows owns the
 lifecycle contract: a run can declare credential-free resources it owns and
 finalizers that should clean them up on terminal paths. Backend adapters still

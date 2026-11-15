@@ -1,5 +1,7 @@
 """Backend-neutral scoped actuator grants for workflow-managed session control.
 
+(Tiếng Việt) Grant actuator có phạm vi trung lập với backend cho điều khiển session do workflow quản lý.
+
 This module is the issue #33 slice. A long-running loop controller (see
 :mod:`hermes_workflows.loops`) often needs an actuator/backend adapter to *launch*
 or *control* a managed agent session — a side effect with real authority. Handing

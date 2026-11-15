@@ -1,5 +1,7 @@
 """Agent boundary for the workflow runtime.
 
+(Tiếng Việt) Ranh giới agent cho runtime workflow.
+
 Every external effect a workflow can produce is routed through a single
 :class:`AgentRunner` callable. This is the one injection point where a live
 Hermes deployment would be wired in; the skeleton ships a deterministic,

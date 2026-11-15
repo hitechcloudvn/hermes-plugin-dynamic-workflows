@@ -1,5 +1,7 @@
 """Generic host-owned capability registry for workflow scripts.
 
+(Tiếng Việt) Registry capability tổng quát do host sở hữu cho workflow script.
+
 Dynamic Workflows core must not grow bespoke ``github_*`` / ``relay_*`` /
 ``ath_*`` primitives. This module provides the generic seam instead: a workflow
 script may request a named capability, and the parent/host decides whether that

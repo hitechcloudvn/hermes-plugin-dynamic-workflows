@@ -1,5 +1,7 @@
 """Parent-owned Kanban backend for the ``kanban_agent`` durable awaitable (issue #5).
 
+(Tiếng Việt) Backend Kanban do tiến trình cha sở hữu cho awaitable bền vững ``kanban_agent`` (issue #5).
+
 A workflow script reaches a named Hermes profile through Kanban by awaiting
 ``kanban_agent(...)``. The parent broker (:mod:`hermes_workflows.vm`) — never the
 sandboxed subprocess — turns that single RPC call into a durable Kanban card and

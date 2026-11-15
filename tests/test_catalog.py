@@ -140,7 +140,12 @@ def test_catalog_listing_skips_symlink_escape():
         outside = Path(outside_dir)
         outside_template = outside / "leak.workflow.json"
         outside_template.write_text(json.dumps(template_definition()), encoding="utf-8")
-        (root / "leak.workflow.json").symlink_to(outside_template)
+        try:
+            (root / "leak.workflow.json").symlink_to(outside_template)
+        except OSError:
+            # Symlinks may be unsupported or unprivileged on this platform
+            # (e.g. Windows without developer mode) — nothing to assert then.
+            return
         catalog = FileWorkflowCatalog([root])
 
         templates = catalog.list_templates()
@@ -168,7 +173,7 @@ def test_bundled_github_issue_lifecycle_hygiene_template_validates_and_runs():
     result = workflow(
         template_name="github_issue_lifecycle_hygiene",
         inputs={
-            "repo": "hitechcloud-vietnam/hermes-plugin-dynamic-workflows",
+            "repo": "hitechcloudvn/hermes-plugin-dynamic-workflows",
             "issue_number": 8,
             "base_branch": "main",
             "workspace": "/repo",
@@ -199,7 +204,7 @@ def test_bundled_event_driven_pr_validation_template_validates_and_runs():
     result = workflow(
         template_name="event_driven_pr_validation_lane",
         inputs={
-            "repo": "hitechcloud-vietnam/hermes-plugin-dynamic-workflows",
+            "repo": "hitechcloudvn/hermes-plugin-dynamic-workflows",
             "pr_number": 42,
             "base_branch": "main",
             "workspace": "/repo",

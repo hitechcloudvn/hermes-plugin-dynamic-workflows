@@ -21,7 +21,7 @@ def kanban_definition() -> dict:
                 "id": "plan",
                 "profile": "relayplanner",
                 "task": {"issue": "$ref:inputs.issue", "goal": "triage and plan"},
-                "input": {"repo": "hitechcloud-vietnam/relay-ide"},
+                "input": {"repo": "hitechcloudvn/relay-ide"},
                 "output_schema": {"task_id": "string", "status": "string", "result": "object"},
             }
         ],

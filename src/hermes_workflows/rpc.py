@@ -1,5 +1,7 @@
 """Narrow newline-framed JSON RPC channel between parent and subprocess VM.
 
+(Tiếng Việt) Kênh JSON RPC đóng khung theo dòng mới hẹp giữa tiến trình cha và VM subprocess.
+
 The parent Hermes plugin (:mod:`hermes_workflows.vm`) and the sandboxed guest
 (:mod:`hermes_workflows.vm_guest`) speak this one tiny protocol over the child's
 stdio. There is no other channel: the subprocess has no network, no shared

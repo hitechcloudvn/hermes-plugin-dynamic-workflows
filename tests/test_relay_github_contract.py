@@ -62,7 +62,7 @@ def test_relay_github_exact_head_contract_passes_sha_unchanged():
     runner = ExactHeadRunner()
     handle = workflow_run(
         load_fixture(),
-        inputs={"repo": "hitechcloud-vietnam/relay-ide", "pr_number": 946},
+        inputs={"repo": "hitechcloudvn/relay-ide", "pr_number": 946},
         registry=store,
         agent_runner=runner,
     )
@@ -82,7 +82,7 @@ def test_relay_github_exact_head_contract_rejects_stale_qa_evidence():
     runner = ExactHeadRunner(stale_qa=True)
     handle = workflow_run(
         load_fixture(),
-        inputs={"repo": "hitechcloud-vietnam/relay-ide", "pr_number": 946},
+        inputs={"repo": "hitechcloudvn/relay-ide", "pr_number": 946},
         registry=store,
         agent_runner=runner,
     )
@@ -98,7 +98,7 @@ def test_relay_github_exact_head_template_runs_from_catalog():
     result = workflow(
         action="run_template",
         template_name="relay_github_exact_head",
-        inputs={"repo": "hitechcloud-vietnam/relay-ide", "pr_number": 946},
+        inputs={"repo": "hitechcloudvn/relay-ide", "pr_number": 946},
         catalog=catalog,
         registry=store,
         agent_runner=ExactHeadRunner(),
@@ -114,7 +114,7 @@ def test_relay_github_exact_head_template_runs_with_default_stub_runner():
     result = workflow(
         action="run_template",
         template_name="relay_github_exact_head",
-        inputs={"repo": "hitechcloud-vietnam/relay-ide", "pr_number": 946},
+        inputs={"repo": "hitechcloudvn/relay-ide", "pr_number": 946},
         catalog=catalog,
         registry=store,
     )
